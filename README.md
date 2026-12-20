@@ -16,9 +16,9 @@ Faça o pareamento pelo menu **Aparelhos conectados** do WhatsApp e use `.menu` 
 | Comando | Função |
 | --- | --- |
 | `.menu` | Exibir os comandos disponíveis |
-| `.criar` | Criar um personagem |
+| `.classe` | Escolher a classe do personagem |
 | `.perfil` | Consultar status e atributos |
-| `.inventario` | Consultar itens |
+| `.inv` | Consultar itens |
 | `.dungeon` | Entrar em uma dungeon |
 | `.fig` | Converter imagem ou vídeo comum em figurinha |
 | `.dado` | Rolar um dado |
