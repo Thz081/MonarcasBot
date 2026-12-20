@@ -3,25 +3,12 @@ async function comandosUtilidades(sock, from, msg, db, user, command, args) {
     // 🎲 DADO (.dado / .d20)
     // ==========================================
     if (command === 'dado' || command === 'roll' || /^d\d+$/.test(command)) {
-        // Detecta tipo de dado: .d6, .d20, .d100, etc
-        let lados = 6; // Padrão: d6
-        
-        if (command === 'dado' || command === 'roll') {
-            if (args[0] !== undefined) {
-                const solicitado = Number(args[0]);
-                if (!Number.isSafeInteger(solicitado) || solicitado < 2 || solicitado > 1000) {
-                    return sock.sendMessage(from, { text: "❌ O dado precisa ter de 2 a 1000 lados." });
-                }
-                lados = solicitado;
-            }
-        } else if (command.startsWith('d') && command.length > 1) {
-            let num = parseInt(command.slice(1));
-            if (!isNaN(num) && num > 0) lados = num;
+        const entrada = command === 'dado' || command === 'roll' ? args[0] : command.slice(1);
+        const lados = entrada === undefined ? 6 : Number(entrada);
+        if (!Number.isSafeInteger(lados) || lados < 2 || lados > 1000) {
+            await sock.sendMessage(from, { text: "❌ O dado precisa ter de 2 a 1000 lados." });
+            return true;
         }
-
-        // Limita o tamanho do dado
-        if (lados < 2) lados = 2;
-        if (lados > 1000) lados = 1000;
 
         let resultado = Math.floor(Math.random() * lados) + 1;
         
