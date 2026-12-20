@@ -1,0 +1,18 @@
+{
+  "verbose": false,
+  "ignore": [
+    "src/**/*.json",
+    "src/**/*.png",
+    "src/**/*.jpg",
+    "src/**/*.webp",
+    "src/**/*.log",
+    "auth_info",
+    "node_modules",
+    ".git",
+    "scratch",
+    "tmp"
+  ],
+  "watch": ["index.js", "src"],
+  "ext": "js",
+  "delay": "1000"
+}
